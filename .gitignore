@@ -6,3 +6,6 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# Full-size dish photos (about 60 MB); the site uses public/images/menu
+photo-originals

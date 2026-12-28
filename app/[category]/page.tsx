@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { MenuView } from "@/components/MenuView";
 import { menu } from "@/data/menu";
 
+// Rebuild daily so the year in the footer stays current.
+export const revalidate = 86400;
+
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
 }

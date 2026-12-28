@@ -16,7 +16,7 @@ export function DishPrice({ price }: { price: Price }) {
   return (
     <span className="price price-sizes">
       <span>
-        <small>E vogël</small> {euro(price.small)}
+        <small>E mesme</small> {euro(price.medium)}
       </span>
       <span>
         <small>E madhe</small> {euro(price.large)}

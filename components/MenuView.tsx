@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { footerNote, type Category, type Dish } from "@/data/menu";
+import { footerNote, phone, type Category, type Dish } from "@/data/menu";
 import { BackIcon } from "./BackIcon";
 import { CategoryDrawer } from "./CategoryDrawer";
 import { CategoryEmblem } from "./CategoryEmblem";
@@ -112,6 +112,8 @@ export function MenuView({ menu, filterId }: MenuViewProps) {
                 <CategoryHeading id={category.id}>{category.name}</CategoryHeading>
               </header>
 
+              {category.note && <p className="category-note">{category.note}</p>}
+
               {category.dishes.length === 0 && (
                 <p className="category-empty">Pyesni kamarierin për ofertën e sotme.</p>
               )}
@@ -169,6 +171,15 @@ export function MenuView({ menu, filterId }: MenuViewProps) {
             </Link>
           )}
           <p>{footerNote}</p>
+          {phone && (
+            <a className="footer-phone" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>
+              {phone}
+            </a>
+          )}
+          <p className="copyright">
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> VPD Restaurant. Të
+            gjitha të drejtat e rezervuara.
+          </p>
         </footer>
       </div>
 

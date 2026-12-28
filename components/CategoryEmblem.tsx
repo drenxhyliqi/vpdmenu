@@ -61,10 +61,16 @@ const drawings: Record<CategoryIcon, ReactNode> = {
   ),
   glass: (
     <>
-      <path d="M13 5h22l1 11c0 8-5 13-12 13s-12-5-12-13z" />
-      <path d="M12.5 15c4-3 8 2 12 0s7-2 11 0" />
-      <path d="M24 29v14" />
-      <path d="M15 43h18" />
+      <path d="M11 15h26l-3 28H14z" />
+      <path d="M12.5 27h23" />
+      <path d="M23 15l3-11h7" />
+    </>
+  ),
+  cup: (
+    <>
+      <path d="M7 20h28v10a11 11 0 0 1-11 11h-6A11 11 0 0 1 7 30z" />
+      <path d="M35 23h3a5 5 0 0 1 0 10h-4" />
+      <path d="M16 14c-3-3 3-5 0-9M26 14c-3-3 3-5 0-9" />
     </>
   ),
 };
