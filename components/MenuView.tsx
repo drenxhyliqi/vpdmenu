@@ -112,6 +112,10 @@ export function MenuView({ menu, filterId }: MenuViewProps) {
                 <CategoryHeading id={category.id}>{category.name}</CategoryHeading>
               </header>
 
+              {category.dishes.length === 0 && (
+                <p className="category-empty">Pyesni kamarierin për ofertën e sotme.</p>
+              )}
+
               <ul className="dishes">
                 {category.dishes.map((dish, index) => {
                   const layoutId = `${filterId ?? "all"}-${category.id}-${index}`;

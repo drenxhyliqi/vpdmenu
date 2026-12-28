@@ -9,6 +9,7 @@
   - price: null                     not known yet, shows "Pyesni kamarierin"
   - "description", "image" and "details" are optional. A dish with an image
     or details opens its own page when tapped. Photos go in public/images/menu/
+  - A category with no dishes yet shows "Pyesni kamarierin për ofertën e sotme."
   - "icon" picks the drawing beside the category name. The drawings are in
     components/CategoryEmblem.tsx
 */
@@ -178,5 +179,11 @@ export const menu: Category[] = [
       { name: "Samun me Proshut", price: 3 },
       { name: "Samun me Suxhuk", price: 3 },
     ],
+  },
+  {
+    id: "embelsira",
+    name: "Ëmbëlsira",
+    icon: "cake",
+    dishes: [],
   },
 ];

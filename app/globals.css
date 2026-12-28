@@ -444,6 +444,11 @@ button {
   text-align: center;
 }
 
+.category-empty {
+  padding: 14px 2px;
+  color: var(--text-soft);
+}
+
 /* ---------- Dishes ---------- */
 .dishes {
   margin: 0;
