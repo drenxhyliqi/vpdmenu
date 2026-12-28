@@ -15,10 +15,10 @@ interface DishDetailProps {
 }
 
 export function DishDetail({ dish, categoryName, layoutId, onClose }: DishDetailProps) {
-  const backRef = useRef<HTMLButtonElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    backRef.current?.focus({ preventScroll: true });
+    detailRef.current?.focus({ preventScroll: true });
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -28,7 +28,9 @@ export function DishDetail({ dish, categoryName, layoutId, onClose }: DishDetail
 
   return (
     <motion.div
+      ref={detailRef}
       className="detail"
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="dish-title"
@@ -38,7 +40,7 @@ export function DishDetail({ dish, categoryName, layoutId, onClose }: DishDetail
       exit={{ backgroundColor: "rgba(8, 11, 10, 0)" }}
       transition={{ duration: 0.3 }}
     >
-      <button ref={backRef} type="button" className="back-button detail-back" onClick={onClose}>
+      <button type="button" className="back-button detail-back" onClick={onClose}>
         <BackIcon />
         Kthehu
       </button>

@@ -15,6 +15,11 @@ interface CategoryDrawerProps {
 export function CategoryDrawer({ menu, activeId }: CategoryDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const close = () => dialogRef.current?.close();
+  const open = () => {
+    dialogRef.current?.showModal();
+    // Otherwise the browser focuses the X and draws an outline around it.
+    dialogRef.current?.focus();
+  };
 
   return (
     <>
@@ -23,7 +28,7 @@ export function CategoryDrawer({ menu, activeId }: CategoryDrawerProps) {
         className="drawer-open"
         aria-label="Hap kategoritë"
         aria-haspopup="dialog"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={open}
       >
         <svg viewBox="0 0 20 14" width="22" height="16" aria-hidden="true">
           <path
@@ -38,6 +43,7 @@ export function CategoryDrawer({ menu, activeId }: CategoryDrawerProps) {
       <dialog
         ref={dialogRef}
         className="drawer"
+        tabIndex={-1}
         aria-label="Kategoritë"
         // A click on the dialog element itself is a click outside its content.
         onClick={(event) => {

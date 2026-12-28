@@ -58,6 +58,12 @@ button {
   outline-offset: 3px;
 }
 
+/* These take focus when they open; only their buttons and links show it. */
+.drawer:focus,
+.detail:focus {
+  outline: none;
+}
+
 /* ---------- Photos ---------- */
 .photo {
   object-fit: cover;
