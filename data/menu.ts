@@ -55,7 +55,6 @@ export const menu: Category[] = [
     icon: "soup",
     dishes: [
       { name: "Supë pule", price: 1.5 },
-      { name: "Krem pule", price: null },
     ],
   },
   {
@@ -92,8 +91,6 @@ export const menu: Category[] = [
       { name: "Makarona Napoli", description: "sosë domate", price: 3 },
       { name: "Makarona Karbonara", description: "sosë bardh, proshut, vezë", price: 3.5 },
       { name: "Makarona Tavë", price: 4 },
-      { name: "Shpageta Napoli", description: "sosë domate", price: 3 },
-      { name: "Shpageta Boloneze", description: "sosë domate, mishë i bluar", price: 3.5 },
     ],
   },
   {
@@ -115,7 +112,6 @@ export const menu: Category[] = [
       { name: "Shnicell", price: 4.5 },
       { name: "Mish i bardhë", description: "me sos të kerpudhave dhe perime", price: 4.5 },
       { name: "Suxhuk shtëpiak nga skara", price: 3.5 },
-      { name: "Virshlle (4 copë)", price: null },
       { name: "Pleskavicë", price: 3 },
       { name: "Pleskavicë sharri", price: 4.5 },
       { name: "Mish viçi", price: 8 },
