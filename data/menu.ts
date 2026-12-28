@@ -3,142 +3,180 @@
   ------------------------------------------------------------------
   This is the only file you need to edit to change the menu.
 
-  - Dish photos go in     public/images/menu/
-  - "icon" picks the drawing on the category card: bread, salad, cloche,
-    cake or glass. Add new drawings in components/CategoryEmblem.tsx
-  - "details" is optional. Each line appears on the dish page.
-  - A dish without a photo shows a branded placeholder.
+  - price: 3.5                      one price
+  - price: { small: 3, large: 4 }   small and large (pizza)
+  - price: { from: 5, to: 7.5 }     price range
+  - price: null                     not known yet, shows "Pyesni kamarierin"
+  - "description", "image" and "details" are optional. A dish with an image
+    or details opens its own page when tapped. Photos go in public/images/menu/
+  - "icon" picks the drawing beside the category name. The drawings are in
+    components/CategoryEmblem.tsx
 */
+
+export type Price =
+  | number
+  | { small: number; large: number }
+  | { from: number; to: number }
+  | null;
 
 export interface Dish {
   name: string;
   description?: string;
-  price: number;
+  price: Price;
   image?: string;
   details?: Record<string, string>;
 }
 
-export type CategoryIcon = "bread" | "salad" | "cloche" | "cake" | "glass";
+export type CategoryIcon =
+  | "soup"
+  | "salad"
+  | "pot"
+  | "pasta"
+  | "flame"
+  | "pizza"
+  | "cake"
+  | "glass";
 
 export interface Category {
-  /** Used in links and must be unique, e.g. "sallata". */
+  /** Used in links and must be unique, e.g. "pizza". */
   id: string;
   name: string;
   icon: CategoryIcon;
   dishes: Dish[];
 }
 
-export const footerNote =
-  "Çmimet përfshijnë TVSH-në. Ju lutemi njoftoni kamarierin për çdo alergji.";
-
-/** 3.5 → "3,50 €" */
-export function formatPrice(price: number): string {
-  return `${price.toFixed(2).replace(".", ",")} €`;
-}
+export const footerNote = "Ju lutemi njoftoni kamarierin për çdo alergji.";
 
 export const menu: Category[] = [
   {
-    id: "antipasta",
-    name: "Antipasta",
-    icon: "bread",
+    id: "supa",
+    name: "Supa",
+    icon: "soup",
     dishes: [
-      {
-        name: "Bruschetta",
-        description: "Bukë e thekur me domate, hudhër, borzilok të freskët dhe vaj ulliri.",
-        price: 3.5,
-        image: "/images/menu/bruschetta.webp",
-        details: {
-          Përbërësit: "Bukë, domate, hudhër, borzilok, vaj ulliri",
-          Porcioni: "4 copë",
-          Alergjenët: "Gluten",
-        },
-      },
-      {
-        name: "Supa e Ditës",
-        description: "Pyesni kamarierin për supën e sotme të shtëpisë.",
-        price: 3,
-        image: "/images/menu/supa.webp",
-      },
+      { name: "Supë pule", price: 1.5 },
+      { name: "Krem pule", price: null },
     ],
   },
   {
-    id: "sallata",
-    name: "Sallata",
+    id: "sallatat",
+    name: "Sallatat dhe Pogaqe",
     icon: "salad",
     dishes: [
-      {
-        name: "Sallatë Cezar",
-        description: "Marule, pulë e pjekur në skarë, parmixhan, krutona dhe salcë Cezar.",
-        price: 6.5,
-        image: "/images/menu/cezar.webp",
-        details: {
-          Përbërësit: "Marule, pulë, parmixhan, krutona, salcë Cezar",
-          Gramazhi: "300 g",
-          Alergjenët: "Gluten, qumësht, vezë, peshk",
-        },
-      },
-      {
-        name: "Sallatë Greke",
-        description: "Domate, kastravec, qepë e kuqe, ullinj dhe djathë i bardhë.",
-        price: 5,
-        image: "/images/menu/greke.webp",
-      },
+      { name: "Pogaqe", price: 0.5 },
+      { name: "Speca me gjizë", price: 3 },
+      { name: "Sallatë shope", price: 2 },
+      { name: "Djathë 1 copë", price: 0.5 },
+      { name: "Sallatë të gjelbërt", price: 2 },
+      { name: "Sallat Pule", price: 4.5, image: "/images/menu/cezar.webp" },
     ],
   },
   {
-    id: "pjata-kryesore",
-    name: "Pjata Kryesore",
-    icon: "cloche",
+    id: "gjellat",
+    name: "Gjellat",
+    icon: "pot",
     dishes: [
+      { name: "Pasul me mish", price: 3 },
+      { name: "Pasul pa mish", price: 2.5 },
+      { name: "Gullash", price: 3 },
+      { name: "Gjyveq me mish", price: 3 },
+      { name: "Pilaf me mish te bardh", price: 3.5 },
+    ],
+  },
+  {
+    id: "pastat",
+    name: "Pastat",
+    icon: "pasta",
+    dishes: [
+      { name: "Makarona Boloneze", description: "sosë domate, mishë i bluar", price: 3.5 },
+      { name: "Makarona Napoli", description: "sosë domate", price: 3 },
+      { name: "Makarona Karbonara", description: "sosë bardh, proshut, vezë", price: 3.5 },
+      { name: "Makarona Tavë", price: 4 },
+      { name: "Shpageta Napoli", description: "sosë domate", price: 3 },
+      { name: "Shpageta Boloneze", description: "sosë domate, mishë i bluar", price: 3.5 },
+    ],
+  },
+  {
+    id: "skara",
+    name: "Nga Skara",
+    icon: "flame",
+    dishes: [
+      { name: "Pomfrit", price: 1.5 },
+      { name: "Omlet", price: 2.5 },
+      { name: "Pulë 1/2", price: 4 },
+      { name: "Pulë me sos", price: 7 },
+      { name: "Hamburger", price: 1.5 },
+      { name: "Hamburger me vezë", price: 2 },
+      { name: "Kombinim nga skara", price: { from: 5, to: 7.5 } },
+      { name: "Qebapa (5 copë)", price: 3.5 },
+      { name: "Qebapa (7 copë)", price: 4 },
+      { name: "Qebapa (10 copë)", price: 4.5 },
+      { name: "Mish i bardhë", price: 4.5 },
+      { name: "Shnicell", price: 4.5 },
+      { name: "Mish i bardhë", description: "me sos të kerpudhave dhe perime", price: 4.5 },
+      { name: "Suxhuk shtëpiak nga skara", price: 3.5 },
+      { name: "Virshlle (4 copë)", price: null },
+      { name: "Pleskavicë", price: 3 },
+      { name: "Pleskavicë sharri", price: 4.5 },
+      { name: "Mish viçi", price: 8 },
+      { name: "Ramstek", description: "me perime", price: 9 },
+      { name: "Ramstek me sosë Kërpudhav", price: 9 },
+      { name: "Biftek", price: 15, image: "/images/menu/biftek.webp" },
+      { name: "Biftek me sosë Kërpudhav", price: 15 },
       {
-        name: "Biftek Viçi",
-        description: "Mish viçi në skarë me perime stinore dhe salcë piperi.",
+        name: "Meny VPD",
+        description: "Biftek, supë pule, sallatë, perime, sos VPD, pomfrit",
         price: 15,
-        image: "/images/menu/biftek.webp",
-        details: {
-          Gramazhi: "300 g",
-          Garnitura: "Perime stinore",
-          Gatimi: "Sipas dëshirës suaj",
-        },
-      },
-      {
-        name: "Pulë në Skarë",
-        description: "Gjoks pule i marinuar me patate të skuqura dhe sallatë.",
-        price: 8.5,
-      },
-      {
-        name: "Pasta Karbonara",
-        description: "Shpageta, pançeta, vezë, parmixhan dhe piper i zi.",
-        price: 7.5,
-        details: { Gramazhi: "350 g", Alergjenët: "Gluten, qumësht, vezë" },
       },
     ],
   },
   {
-    id: "embelsira",
-    name: "Ëmbëlsira",
-    icon: "cake",
+    id: "pizza",
+    name: "Pizza",
+    icon: "pizza",
     dishes: [
       {
-        name: "Tiramisu",
-        description: "Biskota të njomura në kafe me krem maskarpone.",
-        price: 3.5,
-        image: "/images/menu/tiramisu.webp",
-        details: { Alergjenët: "Gluten, qumësht, vezë" },
+        name: "Pizza MARGARITA",
+        description: "me sosë dhe kaqkavall",
+        price: { small: 2.5, large: 4 },
       },
-    ],
-  },
-  {
-    id: "pije",
-    name: "Pije",
-    icon: "glass",
-    dishes: [
-      { name: "Ekspres", price: 1 },
       {
-        name: "Lëng Portokalli i Freskët",
-        description: "I shtrydhur në çast.",
-        price: 2.5,
+        name: "Pizza Proshut, Këpurdh",
+        description: "me sosë, kaqkavall, proshut dhe këpurdh",
+        price: { small: 3, large: 4 },
       },
+      {
+        name: "Pizza PROSHUTË",
+        description: "sosë, kaqkavall dhe proshutë",
+        price: { small: 3, large: 4 },
+      },
+      {
+        name: "Pizza TONO",
+        description: "sosë, kaqkavall, mishë peshku me vezë në mes",
+        price: { small: 3.5, large: 4.5 },
+      },
+      {
+        name: "Pizza Këpurdh",
+        description: "sosë, domate, kaqkavall, kërpudha",
+        price: { small: 3, large: 4 },
+      },
+      {
+        name: "Pizza Vegjetariane",
+        description: "sosë, domate, kaqkavall, perime të freskta",
+        price: { small: 3, large: 4 },
+      },
+      {
+        name: "Pizza Katër Stinor",
+        description: "sosë, domate, kaqkavall, 4 mbushje të ndryshme",
+        price: { small: 3.5, large: 4.5 },
+      },
+      {
+        name: "Pizza Shtëpiake",
+        description: "me të gjitha sipas porosisë",
+        price: { small: 3.5, large: 4.5 },
+      },
+      { name: "Pizza Familjare", price: null },
+      { name: "Samun me Proshut", price: 3 },
+      { name: "Samun me Suxhuk", price: 3 },
     ],
   },
 ];

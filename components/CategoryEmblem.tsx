@@ -4,12 +4,11 @@ import type { CategoryIcon } from "@/data/menu";
 
 // Drawn on a 48 × 48 grid.
 const drawings: Record<CategoryIcon, ReactNode> = {
-  bread: (
+  soup: (
     <>
-      <path d="M12 40V23c-4-1-6-4-6-7 0-6 7-9 18-9s18 3 18 9c0 3-2 6-6 7v17a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2z" />
-      <circle cx="20" cy="19" r="3.5" />
-      <circle cx="29" cy="26" r="3.5" />
-      <path d="M19 34c0-4 2-6 6-6 0 4-2 6-6 6z" />
+      <path d="M5 23h38c0 9-6 15-13 17H18C11 38 5 32 5 23z" />
+      <path d="M17 16c-3-3 3-5 0-9" />
+      <path d="M31 16c-3-3 3-5 0-9" />
     </>
   ),
   salad: (
@@ -22,12 +21,35 @@ const drawings: Record<CategoryIcon, ReactNode> = {
       <path d="M34 25a5 5 0 0 1 7-6c1 2 1 4 0 6" />
     </>
   ),
-  cloche: (
+  pot: (
     <>
-      <path d="M7 34a17 17 0 0 1 34 0z" />
-      <path d="M3 40h42" />
-      <circle cx="24" cy="12.5" r="3" />
-      <path d="M14 29a11 11 0 0 1 7-6" />
+      <path d="M9 21h30v14a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z" />
+      <path d="M12 21a12 9 0 0 1 24 0" />
+      <path d="M24 12V7" />
+      <path d="M9 27H4M39 27h5" />
+    </>
+  ),
+  pasta: (
+    <>
+      <path d="M4 25h40c0 9-6 14-13 16H17C10 39 4 34 4 25z" />
+      <path d="M9 25c0-11 14-11 14 0" />
+      <path d="M16 18c1-11 17-11 17 7" />
+      <path d="M31 16c5-3 9 2 8 9" />
+    </>
+  ),
+  flame: (
+    <>
+      <path d="M25 4c1 9 13 13 13 25a14 14 0 0 1-28 0c0-6 3-10 6-13 0 4 2 6 4 7 2-6 1-13 5-19z" />
+      <path d="M24 43c-4 0-6-3-6-6 0-4 4-5 6-9 3 4 6 5 6 9 0 3-2 6-6 6z" />
+    </>
+  ),
+  pizza: (
+    <>
+      <path d="M5 13c11-8 27-8 38 0L24 44z" />
+      <path d="M10 20c8-5 20-5 28 0" />
+      <circle cx="20" cy="26" r="2" />
+      <circle cx="28" cy="25" r="2" />
+      <circle cx="24" cy="34" r="2" />
     </>
   ),
   cake: (

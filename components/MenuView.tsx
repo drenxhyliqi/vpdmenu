@@ -4,11 +4,12 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { footerNote, formatPrice, type Category, type Dish } from "@/data/menu";
+import { footerNote, type Category, type Dish } from "@/data/menu";
 import { BackIcon } from "./BackIcon";
 import { CategoryDrawer } from "./CategoryDrawer";
 import { CategoryEmblem } from "./CategoryEmblem";
 import { DishDetail } from "./DishDetail";
+import { DishPrice } from "./DishPrice";
 import { Photo } from "./Photo";
 
 interface MenuViewProps {
@@ -111,34 +112,47 @@ export function MenuView({ menu, filterId }: MenuViewProps) {
                 <CategoryHeading id={category.id}>{category.name}</CategoryHeading>
               </header>
 
-              <div className="dishes">
+              <ul className="dishes">
                 {category.dishes.map((dish, index) => {
                   const layoutId = `${filterId ?? "all"}-${category.id}-${index}`;
-                  return (
-                    <button
-                      key={layoutId}
-                      type="button"
-                      className="dish"
-                      onClick={(event) => {
-                        trigger.current = event.currentTarget;
-                        window.history.pushState(null, "");
-                        setOpen({ dish, categoryName: category.name, layoutId });
-                      }}
-                    >
-                      <motion.span className="dish-photo" layoutId={layoutId}>
-                        <Photo src={dish.image} alt="" sizes="(min-width: 700px) 50vw, 100vw" />
-                      </motion.span>
+                  const content = (
+                    <>
+                      {dish.image && (
+                        <motion.span className="dish-photo" layoutId={layoutId}>
+                          <Photo src={dish.image} alt="" sizes="96px" />
+                        </motion.span>
+                      )}
                       <span className="dish-text">
                         <span className="dish-name">{dish.name}</span>
-                        <span className="dish-price">{formatPrice(dish.price)}</span>
                         {dish.description && (
                           <span className="dish-description">{dish.description}</span>
                         )}
                       </span>
-                    </button>
+                      <DishPrice price={dish.price} />
+                    </>
+                  );
+
+                  return (
+                    <li key={layoutId}>
+                      {dish.image || dish.details ? (
+                        <button
+                          type="button"
+                          className="dish"
+                          onClick={(event) => {
+                            trigger.current = event.currentTarget;
+                            window.history.pushState(null, "");
+                            setOpen({ dish, categoryName: category.name, layoutId });
+                          }}
+                        >
+                          {content}
+                        </button>
+                      ) : (
+                        <div className="dish">{content}</div>
+                      )}
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </section>
           ))}
         </main>

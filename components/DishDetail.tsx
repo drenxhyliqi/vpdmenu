@@ -2,8 +2,9 @@
 
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
-import { formatPrice, type Dish } from "@/data/menu";
+import type { Dish } from "@/data/menu";
 import { BackIcon } from "./BackIcon";
+import { DishPrice } from "./DishPrice";
 import { Photo } from "./Photo";
 
 interface DishDetailProps {
@@ -59,7 +60,9 @@ export function DishDetail({ dish, categoryName, layoutId, onClose }: DishDetail
         >
           <p className="detail-category">{categoryName}</p>
           <h1 id="dish-title">{dish.name}</h1>
-          <p className="detail-price">{formatPrice(dish.price)}</p>
+          <p className="detail-price">
+            <DishPrice price={dish.price} />
+          </p>
           {dish.description && <p className="detail-description">{dish.description}</p>}
           {dish.details && (
             <dl className="facts">
